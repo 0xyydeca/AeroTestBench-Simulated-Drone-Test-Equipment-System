@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>AeroTestBench.RealDrone.Cli</RootNamespace>
+    <AssemblyName>AeroTestBench.RealDrone.Cli</AssemblyName>
+    <Description>Command-line helper for analyzing local KY UFO / phone recordings (no flight control).</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AeroTestBench.Core\AeroTestBench.Core.csproj" />
+    <ProjectReference Include="..\AeroTestBench.RealDrone\AeroTestBench.RealDrone.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\..\config\real_drone_stream_candidates.json" Link="config\real_drone_stream_candidates.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

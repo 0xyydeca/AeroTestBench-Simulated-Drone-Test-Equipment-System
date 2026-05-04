@@ -1,0 +1,9 @@
+{
+  "schema": "aerobench.secureboot.edu.v1",
+  "firmware_file": "firmware.bin",
+  "sha256_hash": "2902bc15b4dbc441927f24ab1f4ee4280911daef12a719bc707935ec9d58a4fd",
+  "version": "1.0.0-demo",
+  "build_timestamp": "2026-04-30T12:00:00Z",
+  "signature_algorithm": "RSA-PKCS1-SHA256",
+  "signature": "Z72JbFfoIzL5zEYl/MjsQIBrECRa+3K+EOeDMxVmJeWRh2epxyixNHkMVfPv7do3p8Qcl3Lyh0GQj0hkIDTSw0xV8NhD6T6AMWVcDKghBnIs/OCUaGcS53HICKEAByqPs3vFMxsMx+55Aih2DLsHJ4/MJLUhoxCgb5vfCceq7Y6pyBPcMJhnsDn3OKp9ZCMLbPV+ST+2casarFWfbaQk9PIc07BA8Ks7xxJwSzE2/Lqw9QFgZZ/2yedNsMZFOTksqFfrnbl5sE+RUxDewYGk7h87SGTTwxcL5iowFNsl+3HYyCsl2y+pWC2Cck2D8ZT/jR+jeCz+O4HSbZtGSgWV2Q=="
+}

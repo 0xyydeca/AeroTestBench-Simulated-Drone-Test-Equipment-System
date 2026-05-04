@@ -1,0 +1,6 @@
+sequence,timestamp_utc,device_id,battery_percent,temperature_celsius,altitude_meters,speed_meters_per_second,latitude_degrees,longitude_degrees,motor_rpm,active_fault
+1,2026-05-01T12:00:00.0000000+00:00,SIM-DEVICE-1,98.2,42.0,12.5,1.2,37.4,-122.1,3200,None
+2,2026-05-01T12:00:00.0500000+00:00,SIM-DEVICE-1,98.1,42.0,12.5,1.3,37.4,-122.1,3210,None
+3,2026-05-01T12:00:00.1000000+00:00,SIM-DEVICE-1,98.0,42.1,12.6,1.2,37.4,-122.1,3220,None
+4,2026-05-01T12:00:00.1500000+00:00,SIM-DEVICE-1,97.9,42.1,12.6,1.2,37.4,-122.1,3230,None
+5,2026-05-01T12:00:00.2000000+00:00,SIM-DEVICE-1,97.8,42.0,12.6,1.3,37.4,-122.1,3240,None

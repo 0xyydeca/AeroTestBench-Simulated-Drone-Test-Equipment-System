@@ -1,0 +1,62 @@
+## CMake local build trees
+build/cmake-unix/
+src/SecureFirmwareCore/build/
+src/AeroSecureBench.SecureFirmwareCore/build/
+src/AeroTestBench.NativeDriver/build/
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+# Rolling application logs (keep empty folder marker in repo)
+logs/*
+!logs/.gitkeep
+
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Rider
+.idea/
+
+## NuGet
+*.nupkg
+**/packages/*
+!**/packages/build/
+
+## Test / coverage
+TestResults/
+coverage*.json
+coverage*.xml
+*.trx
+
+## OS
+.DS_Store
+Thumbs.db
+
+## dotnet tool
+**/project.lock.json
+
+## Local Python venv (e.g. Monte Carlo plot dependencies)
+.venv/
+
+## Local-only HMAC demo key (see config/dev-hmac-key.hex.example)
+config/dev-hmac-key.hex
+
+## AeroSimBench demo CSV (optional local output)
+aerosimbench_*.csv
+
+## Monte Carlo batch output (regenerate with analysis/run_monte_carlo.py)
+data/monte_carlo/monte_carlo_results.csv
+data/monte_carlo/plots/
+
+## Trade study outputs (regenerate with analysis/run_trade_study.py)
+data/trade_studies/**/run_results.csv
+data/trade_studies/**/trade_plot.png

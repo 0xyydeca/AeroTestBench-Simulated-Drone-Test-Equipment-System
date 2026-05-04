@@ -1,0 +1,33 @@
+{
+  "about": "Drone WiFi cameras use different URLs, ports, and protocols by vendor and firmware. This file lists common LOCAL patterns only — edit it to match YOUR aircraft while connected to YOUR drone access point. The probe refuses public IPs and ambiguous endpoints so it cannot be used as a generic network scanner.",
+  "candidates": [
+    {
+      "url": "udp://192.168.0.1:5000",
+      "note": "Example UDP port seen on some WiFi camera drones (replace IP with your drone gateway if different)."
+    },
+    {
+      "url": "udp://192.168.1.1:5000",
+      "note": "Alternate /24 default gateway."
+    },
+    {
+      "url": "udp://172.16.10.1:5000",
+      "note": "Example when the drone AP uses a 172.16.x.x range."
+    },
+    {
+      "url": "rtsp://192.168.0.1/live",
+      "note": "Common RTSP path pattern (device-dependent)."
+    },
+    {
+      "url": "rtsp://192.168.1.1/live",
+      "note": "Same pattern on alternate subnet."
+    },
+    {
+      "url": "http://192.168.0.1:8080/video",
+      "note": "Some devices expose MJPEG or similar over HTTP on port 8080."
+    },
+    {
+      "url": "http://192.168.1.1:8080/video",
+      "note": "Same HTTP pattern on alternate subnet."
+    }
+  ]
+}

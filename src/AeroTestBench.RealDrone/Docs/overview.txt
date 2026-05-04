@@ -1,0 +1,24 @@
+AeroTestBench.RealDrone — in-repo overview
+------------------------------------------
+Authoritative documentation lives under the repository docs/ tree:
+
+- docs/REAL_DRONE_MODULE.md — phases, FFmpeg notes, ethics/constraints, API orientation.
+- docs/REAL_DRONE_INTEGRATION_REQUIREMENTS.md — requirements IDs and integration checklist.
+
+The C# library root is src/AeroTestBench.RealDrone/. Subfolders Models, Video, Stream, Metrics, Analysis, and Export contain the public types.
+
+Recorded video path (KY UFO / phone MP4 or MOV)
+----------------------------------------------
+- Primary decode: OpenCvSharp VideoCapture (see RecordedVideoReader.OpenLocalVideoFileAsync).
+- Metadata: ffprobe JSON when available, merged with a quick OpenCV probe (see VideoMetadataReader.TryReadCompleteAsync).
+- CLI: src/AeroTestBench.RealDrone.Cli — from repo root, for example:
+    dotnet run --project src/AeroTestBench.RealDrone.Cli -- analyze-video ./data/real_drone/session1.mp4
+    dotnet run --project src/AeroTestBench.RealDrone.Cli -- metadata ./data/real_drone/session1.mp4
+    dotnet run --project src/AeroTestBench.RealDrone.Cli -- analyze-video ./data/real_drone/session1.mp4 --csv ./data/real_drone/session1_analysis.csv
+
+Native OpenCV runtimes
+----------------------
+The .csproj references official NuGet runtimes for Windows x64 and portable Linux x64 (matching OpenCvSharp4 version).
+For macOS, see https://github.com/shimat/opencvsharp#installation — add a macOS runtime package locally, use Rosetta/x64 if applicable, or run the CLI in Linux/WSL/Docker.
+
+No flight-control or firmware reverse-engineering code belongs here.

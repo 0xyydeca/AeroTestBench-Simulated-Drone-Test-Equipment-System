@@ -1,0 +1,167 @@
+<Window x:Class="AeroTestBench.Dashboard.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="AeroTestBench — Operator Dashboard"
+        Height="620"
+        Width="720"
+        WindowStartupLocation="CenterScreen">
+    <DockPanel Margin="12">
+        <!-- Top: API base URL. The dashboard only speaks HTTP to the API process (not UDP/TCP to the device directly). -->
+        <Border DockPanel.Dock="Top" Padding="8" Margin="0,0,0,8" Background="#FFF5F5F5" BorderBrush="#FFCCCCCC" BorderThickness="1" CornerRadius="4">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" VerticalAlignment="Center" Margin="0,0,8,0" Text="API base URL:" />
+                <TextBox x:Name="BaseUrlTextBox" Grid.Column="1" VerticalContentAlignment="Center" Text="http://localhost:5080/" />
+                <Button x:Name="ApplyUrlButton" Grid.Column="2" Margin="8,0,8,0" Padding="12,4" Content="Apply" Click="ApplyUrlButton_Click" />
+                <StackPanel Grid.Column="3" Orientation="Horizontal">
+                    <CheckBox x:Name="AutoRefreshCheckBox" VerticalAlignment="Center" Content="Auto-refresh (2s)" IsChecked="True" Margin="0,0,8,0" />
+                    <Button x:Name="RefreshButton" Padding="12,4" Content="Refresh now" Click="RefreshButton_Click" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <TextBlock DockPanel.Dock="Bottom" x:Name="StatusBarText" Margin="0,8,0,0" TextWrapping="Wrap" Foreground="#FF444444" FontSize="12" Text="Ready." />
+
+        <TabControl>
+            <TabItem Header="Simulated bench">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <TextBlock FontSize="18" FontWeight="SemiBold" Margin="0,0,0,8" Text="Latest telemetry (from API)" />
+
+                        <Grid Margin="0,0,0,16">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="140" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition />
+                                <RowDefinition />
+                                <RowDefinition />
+                                <RowDefinition />
+                                <RowDefinition />
+                                <RowDefinition />
+                                <RowDefinition />
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Grid.Column="0" Margin="0,4" Text="Battery %" />
+                            <TextBlock x:Name="BatteryText" Grid.Row="0" Grid.Column="1" Margin="0,4" FontWeight="SemiBold" Text="—" />
+                            <TextBlock Grid.Row="1" Grid.Column="0" Margin="0,4" Text="Temperature °C" />
+                            <TextBlock x:Name="TemperatureText" Grid.Row="1" Grid.Column="1" Margin="0,4" FontWeight="SemiBold" Text="—" />
+                            <TextBlock Grid.Row="2" Grid.Column="0" Margin="0,4" Text="Altitude m" />
+                            <TextBlock x:Name="AltitudeText" Grid.Row="2" Grid.Column="1" Margin="0,4" FontWeight="SemiBold" Text="—" />
+                            <TextBlock Grid.Row="3" Grid.Column="0" Margin="0,4" Text="Speed m/s" />
+                            <TextBlock x:Name="SpeedText" Grid.Row="3" Grid.Column="1" Margin="0,4" FontWeight="SemiBold" Text="—" />
+                            <TextBlock Grid.Row="4" Grid.Column="0" Margin="0,4" Text="Motor RPM" />
+                            <TextBlock x:Name="MotorRpmText" Grid.Row="4" Grid.Column="1" Margin="0,4" FontWeight="SemiBold" Text="—" />
+                            <TextBlock Grid.Row="5" Grid.Column="0" Margin="0,4" Text="Fault status" />
+                            <TextBlock x:Name="FaultText" Grid.Row="5" Grid.Column="1" Margin="0,4" FontWeight="SemiBold" Text="—" />
+                            <TextBlock Grid.Row="6" Grid.Column="0" Margin="0,4" Text="Sequence / device" />
+                            <TextBlock x:Name="MetaText" Grid.Row="6" Grid.Column="1" Margin="0,4" Foreground="#FF666666" Text="—" />
+                        </Grid>
+
+                        <Separator Margin="0,0,0,12" />
+
+                        <TextBlock FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8" Text="Device state (from STATUS command)" />
+                        <TextBlock x:Name="DeviceStateText" Margin="0,0,0,4" FontSize="14" FontWeight="SemiBold" Text="Unknown" />
+                        <TextBlock x:Name="DeviceStateHint" Margin="0,0,0,16" TextWrapping="Wrap" Foreground="#FF666666" FontSize="11"
+                                   Text="We send POST /commands with STATUS to read RUNNING/STOPPED from the simulator. Faulted is inferred from telemetry ActiveFault." />
+
+                        <Separator Margin="0,0,0,12" />
+
+                        <TextBlock FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8" Text="Latest test result (from API store)" />
+                        <TextBlock x:Name="TestResultText" Margin="0,0,0,16" FontSize="14" FontWeight="SemiBold" Text="—" />
+
+                        <TextBlock FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8" Text="Commands (POST /commands → device TCP)" />
+                        <WrapPanel ItemHeight="32" ItemWidth="140">
+                            <Button Margin="0,0,8,8" Content="START" Click="StartButton_Click" />
+                            <Button Margin="0,0,8,8" Content="STOP" Click="StopButton_Click" />
+                            <Button Margin="0,0,8,8" Content="RUN DIAGNOSTIC" Click="RunDiagnosticButton_Click" />
+                            <Button Margin="0,0,8,8" Content="RESET FAULTS" Click="ResetFaultsButton_Click" />
+                            <Button Margin="0,0,8,8" Content="INJECT LOW BATTERY" Click="InjectLowBattery_Click" />
+                            <Button Margin="0,0,8,8" Content="INJECT OVERHEAT" Click="InjectOverheat_Click" />
+                            <Button Margin="0,0,8,8" Content="INJECT MOTOR FAILURE" Click="InjectMotorFailure_Click" />
+                        </WrapPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Real Drone (KY UFO / F2000)">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,4,0,0">
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,8" Foreground="#FF1B5E20" FontWeight="SemiBold"
+                                   Text="Observation &amp; analysis only — no flight control. Uses GET/POST /real-drone/* on the API." />
+
+                        <TextBlock FontSize="16" FontWeight="SemiBold" Margin="0,0,0,8" Text="Latest real-drone telemetry (GET /real-drone/latest)" />
+                        <Grid Margin="0,0,0,12">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="170" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                                <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Grid.Column="0" Margin="0,3" Text="Source" />
+                            <TextBlock x:Name="RdSourceText" Grid.Row="0" Grid.Column="1" Margin="0,3" FontWeight="SemiBold" Text="—" />
+                            <TextBlock Grid.Row="1" Grid.Column="0" Margin="0,3" Text="Connection mode" />
+                            <TextBlock x:Name="RdModeText" Grid.Row="1" Grid.Column="1" Margin="0,3" FontWeight="SemiBold" Text="—" />
+                            <TextBlock Grid.Row="2" Grid.Column="0" Margin="0,3" Text="Session ID" />
+                            <TextBlock x:Name="RdSessionText" Grid.Row="2" Grid.Column="1" Margin="0,3" Foreground="#FF555555" Text="—" />
+                            <TextBlock Grid.Row="3" Grid.Column="0" Margin="0,3" Text="Estimated FPS" />
+                            <TextBlock x:Name="RdFpsText" Grid.Row="3" Grid.Column="1" Margin="0,3" FontWeight="SemiBold" Text="—" />
+                            <TextBlock Grid.Row="4" Grid.Column="0" Margin="0,3" Text="Resolution" />
+                            <TextBlock x:Name="RdResText" Grid.Row="4" Grid.Column="1" Margin="0,3" FontWeight="SemiBold" Text="—" />
+                            <TextBlock Grid.Row="5" Grid.Column="0" Margin="0,3" Text="Dropout count" />
+                            <TextBlock x:Name="RdDropText" Grid.Row="5" Grid.Column="1" Margin="0,3" FontWeight="SemiBold" Text="—" />
+                            <TextBlock Grid.Row="6" Grid.Column="0" Margin="0,3" Text="Longest dropout (ms)" />
+                            <TextBlock x:Name="RdLongDropText" Grid.Row="6" Grid.Column="1" Margin="0,3" FontWeight="SemiBold" Text="—" />
+                            <TextBlock Grid.Row="7" Grid.Column="0" Margin="0,3" Text="Stream quality score" />
+                            <TextBlock x:Name="RdScoreText" Grid.Row="7" Grid.Column="1" Margin="0,3" FontWeight="SemiBold" Text="—" />
+                            <TextBlock Grid.Row="8" Grid.Column="0" Margin="0,3" Text="Status" />
+                            <TextBlock x:Name="RdStatusText" Grid.Row="8" Grid.Column="1" Margin="0,3" FontWeight="SemiBold" Text="—" />
+                            <TextBlock Grid.Row="9" Grid.Column="0" Margin="0,3" Text="CSV export path" />
+                            <TextBlock x:Name="RdCsvText" Grid.Row="9" Grid.Column="1" Margin="0,3" TextWrapping="Wrap" Foreground="#FF333399" Text="—" />
+                            <TextBlock Grid.Row="10" Grid.Column="0" Margin="0,3" Text="Notes" />
+                            <TextBlock x:Name="RdNotesText" Grid.Row="10" Grid.Column="1" Margin="0,3" TextWrapping="Wrap" Foreground="#FF666666" Text="—" />
+                        </Grid>
+
+                        <TextBlock FontWeight="SemiBold" Margin="0,8,0,4" Text="Past sessions (GET /real-drone/sessions)" />
+                        <ListBox x:Name="RdSessionsListBox" Height="100" Margin="0,0,0,8" SelectionChanged="RdSessionsListBox_OnSelectionChanged" />
+
+                        <Separator Margin="0,8,0,12" />
+
+                        <TextBlock FontWeight="SemiBold" Margin="0,0,0,4" Text="Analyze recorded video (POST /real-drone/analyze-video)" />
+                        <TextBlock Margin="0,0,0,4" TextWrapping="Wrap" Foreground="#FF666666" FontSize="11"
+                                   Text="Absolute path to MP4/MOV on the machine where AeroTestBench.Api runs (OpenCV required)." />
+                        <TextBox x:Name="RdVideoPathTextBox" Margin="0,0,0,6" Text="" />
+                        <Button x:Name="RdAnalyzeVideoButton" HorizontalAlignment="Left" Padding="14,6" Margin="0,0,0,12" Content="Run analyze-video" Click="RdAnalyzeVideoButton_OnClick" />
+
+                        <TextBlock FontWeight="SemiBold" Margin="0,0,0,4" Text="Probe live stream (POST /real-drone/probe-live-stream)" />
+                        <TextBox x:Name="RdProbeConfigTextBox" Margin="0,0,0,6" ToolTip="Optional: full path to real_drone_stream_candidates.json" />
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                            <CheckBox x:Name="RdProbeTryAllCheckBox" Content="Try all candidates" VerticalAlignment="Center" Margin="0,0,12,0" />
+                            <Button x:Name="RdProbeButton" Padding="14,6" Content="Run probe" Click="RdProbeButton_OnClick" />
+                        </StackPanel>
+                        <TextBlock x:Name="RdProbeResultText" TextWrapping="Wrap" Margin="0,0,0,12" Foreground="#FF444444" FontSize="11" Text="" />
+
+                        <TextBlock FontWeight="SemiBold" Margin="0,0,0,4" Text="Analyze live stream (POST /real-drone/analyze-live-stream)" />
+                        <TextBox x:Name="RdLiveEndpointTextBox" Margin="0,0,0,4" ToolTip="Optional rtsp://... — leave empty to probe first" />
+                        <Grid Margin="0,0,0,6">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <TextBox x:Name="RdLiveDurationTextBox" Grid.Column="0" Margin="0,0,4,0" ToolTip="Duration seconds (default 30)" Text="30" />
+                            <TextBox x:Name="RdLiveFpsTextBox" Grid.Column="1" Margin="4,0,0,0" ToolTip="Expected FPS (default 30)" Text="30" />
+                        </Grid>
+                        <Button x:Name="RdAnalyzeLiveButton" HorizontalAlignment="Left" Padding="14,6" Content="Run analyze-live-stream" Click="RdAnalyzeLiveButton_OnClick" />
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>

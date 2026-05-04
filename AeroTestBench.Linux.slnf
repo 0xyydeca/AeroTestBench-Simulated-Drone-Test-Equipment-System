@@ -1,0 +1,16 @@
+{
+  "solution": {
+    "path": "AeroTestBench.sln",
+    "projects": [
+      "src/AeroTestBench.Core/AeroTestBench.Core.csproj",
+      "src/AeroTestBench.RealDrone/AeroTestBench.RealDrone.csproj",
+      "src/AeroTestBench.RealDrone.Cli/AeroTestBench.RealDrone.Cli.csproj",
+      "src/AeroTestBench.Logging/AeroTestBench.Logging.csproj",
+      "src/AeroTestBench.DeviceSimulator/AeroTestBench.DeviceSimulator.csproj",
+      "src/AeroTestBench.TestStation/AeroTestBench.TestStation.csproj",
+      "src/AeroTestBench.Api/AeroTestBench.Api.csproj",
+      "tests/AeroTestBench.Tests/AeroTestBench.Tests.csproj",
+      "src/AeroTestBench.SecureBootSimulator/AeroTestBench.SecureBootSimulator.csproj"
+    ]
+  }
+}

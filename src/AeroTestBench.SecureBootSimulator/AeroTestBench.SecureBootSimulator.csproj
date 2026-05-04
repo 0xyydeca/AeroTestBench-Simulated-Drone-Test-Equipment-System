@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>AeroTestBench.SecureBootSimulator</RootNamespace>
+    <AssemblyName>AeroTestBench.SecureBootSimulator</AssemblyName>
+    <Description>Simulated secure boot: SHA-256 + RSA signature over firmware manifest.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AeroTestBench.Core\AeroTestBench.Core.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>AeroTestBench.Core</RootNamespace>
+    <AssemblyName>AeroTestBench.Core</AssemblyName>
+    <Description>Shared models, interfaces, and validation for AeroTestBench.</Description>
+  </PropertyGroup>
+</Project>

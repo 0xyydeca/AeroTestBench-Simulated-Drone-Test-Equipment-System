@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>AeroTestBench.RealDrone</RootNamespace>
+    <AssemblyName>AeroTestBench.RealDrone</AssemblyName>
+    <Description>Optional real-drone observation path: recorded video / image sequences, stream metrics, and comparison helpers (no flight control).</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AeroTestBench.Core\AeroTestBench.Core.csproj" />
+  </ItemGroup>
+  <!--
+    OpenCvSharp ships managed code plus per-OS native runtimes. This repo references the official
+    Windows + portable Linux x64 bundles that match the managed version.
+
+    macOS: upstream does not publish a matching NuGet for every OpenCvSharp release. Options:
+    (1) run analysis on Windows/Linux, (2) use a Linux container, or (3) add a macOS runtime package
+    you trust (see https://github.com/shimat/opencvsharp#installation ).
+  -->
+  <ItemGroup>
+    <PackageReference Include="OpenCvSharp4" Version="4.13.0.20260302" />
+    <PackageReference Include="OpenCvSharp4.runtime.win" Version="4.13.0.20260302" />
+    <PackageReference Include="OpenCvSharp4.official.runtime.linux-x64" Version="4.13.0.20260302" />
+  </ItemGroup>
+</Project>

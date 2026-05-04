@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>AeroTestBench.Dashboard</RootNamespace>
+    <AssemblyName>AeroTestBench.Dashboard</AssemblyName>
+    <UseWPF>true</UseWPF>
+    <Description>Simple WPF operator dashboard that talks to AeroTestBench.Api over HTTP.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AeroTestBench.Core\AeroTestBench.Core.csproj" />
+  </ItemGroup>
+</Project>
